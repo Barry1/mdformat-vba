@@ -21,16 +21,21 @@ def format_vba(code: str) -> str:
             output.append("")
             continue
 
-        if lower.startswith(("end if", "next", "loop", "end sub", "end function")):
+        if lower.startswith(
+            ("end if", "next", "loop", "end sub", "end function")
+        ):
             indent = max(0, indent - 1)
 
-        rendered = stripped if stripped.startswith(
-            ("'", "#")) else _normalize(stripped)
+        rendered = (
+            stripped
+            if stripped.startswith(("'", "#"))
+            else _normalize(stripped)
+        )
         output.append(f"{INDENT * indent}{rendered}")
 
-        if (lower.startswith("if ") and lower.endswith(" then")) or lower.startswith(
-            ("for ", "do", "sub ", "function ")
-        ):
+        if (
+            lower.startswith("if ") and lower.endswith(" then")
+        ) or lower.startswith(("for ", "do", "sub ", "function ")):
             indent += 1
 
     return "\n".join(output) + "\n"

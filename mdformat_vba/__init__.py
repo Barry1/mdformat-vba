@@ -1,1 +1,1 @@
-from .plugin import format_code
+from .plugin import format_code as format_code  # explicit re-export
