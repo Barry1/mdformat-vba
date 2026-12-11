@@ -69,6 +69,16 @@ jobs:
             exit 1
           fi
 
+      - name: autopep8 check2
+        run: |
+          python -m autopep8 --recursive --diff src tests > autopep8.patch
+          python -c "
+            from pathlib import Path
+            import sys
+            p=Path('autopep8.patch')
+            sys.exit(1 if p.exists() and p.stat().st_size else 0)
+            "
+
       - name: isort check
         run: |
           isort \
