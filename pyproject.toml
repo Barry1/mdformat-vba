@@ -18,26 +18,19 @@ vba = "mdformat_vba.plugin:format_code"
 bas = "mdformat_vba.plugin:format_code"
 visualbasic = "mdformat_vba.plugin:format_code"
 [tool.black]
-line-length = 88
+line-length = 79
 target-version = ["py310"]
 
 [tool.isort]
 profile = "black"
-line_length = 88
+line_length = 79
 
 [tool.ruff]
-line-length = 88
+line-length = 79
 target-version = "py310"
 
 [tool.ruff.lint]
-select = [
-    "E",
-    "F",
-    "W",
-    "I",
-    "UP",
-    "B",
-]
+select = ["E", "F", "W", "I", "UP", "B"]
 
 ignore = []
 
