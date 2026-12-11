@@ -90,3 +90,40 @@ jobs:
       - name: pytest
         run: |
           pytest -v
+
+  canary:
+
+    name: Canary / Latest Python
+
+    runs-on: ubuntu-latest
+
+    continue-on-error: true
+
+    steps:
+
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.x"
+
+      - name: Upgrade pip
+        run: |
+          python -m pip install --upgrade pip
+
+      - name: Install
+        run: |
+          pip install -e .[test]
+          pip install \
+            autopep8 \
+            black \
+            isort \
+            ruff \
+            pytest
+
+      - name: Run checks
+        run: |
+          isort --profile black --check-only src tests
+          black --check src tests
+          ruff check src tests
+          pytest -v
