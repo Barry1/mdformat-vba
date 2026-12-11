@@ -1,2 +1,20 @@
 # mdformat-vba
-Mdformat plugin to format vb/vba/visualbasic/bas fenced code blocks
+
+Formats fenced code blocks with languages:
+
+- vb
+- vba
+- bas
+- visualbasic
+
+Install:
+
+```bash
+pip install -e .
+```
+
+Run:
+
+```bash
+mdformat document.md
+```
