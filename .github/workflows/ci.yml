@@ -1,3 +1,4 @@
+---
 name: CI
 
 on:
@@ -57,19 +58,15 @@ jobs:
       - name: autopep8 check
         run: |
           python -m autopep8 --recursive --diff src tests > autopep8.patch
-
           python -c "
-from pathlib import Path
-import sys
-
-patch = Path('autopep8.patch')
-
-if patch.exists() and patch.stat().st_size > 0:
-    print('autopep8 formatting required')
-    print(patch.read_text(encoding='utf-8'))
-    sys.exit(1)
-"
-
+            from pathlib import Path
+            import sys
+            patch = Path('autopep8.patch')
+            if patch.exists() and patch.stat().st_size > 0:
+                print('autopep8 formatting required')
+                print(patch.read_text(encoding='utf-8'))
+                sys.exit(1)
+            "
       - name: isort check
         run: |
           python -m isort \
@@ -148,19 +145,17 @@ if patch.exists() and patch.stat().st_size > 0:
       - name: autopep8 check
         run: |
           python -m autopep8 --recursive --diff src tests > autopep8.patch
-
           python -c "
-from pathlib import Path
-import sys
+            from pathlib import Path
+            import sys
 
-patch = Path('autopep8.patch')
+            patch = Path('autopep8.patch')
 
-if patch.exists() and patch.stat().st_size > 0:
-    print('autopep8 formatting required')
-    print(patch.read_text(encoding='utf-8'))
-    sys.exit(1)
-"
-
+            if patch.exists() and patch.stat().st_size > 0:
+                print('autopep8 formatting required')
+                print(patch.read_text(encoding='utf-8'))
+                sys.exit(1)
+            "
       - name: isort check
         run: |
           python -m isort \
