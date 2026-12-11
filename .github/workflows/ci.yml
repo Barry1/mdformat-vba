@@ -57,7 +57,7 @@ jobs:
 
       - name: autopep8 check
         run: |
-          python -m autopep8 --recursive --diff src tests > autopep8.patch
+          python -m autopep8 --recursive --diff mdformat_vba tests > autopep8.patch
           python -c "
             from pathlib import Path
             import sys
@@ -72,18 +72,18 @@ jobs:
           python -m isort \
             --profile black \
             --check-only \
-            src tests
+            mdformat_vba tests
 
       - name: black check
         run: |
           python -m black \
             --check \
-            src tests
+            mdformat_vba tests
 
       - name: ruff check
         run: |
           ruff check \
-            src tests
+            mdformat_vba tests
 
       - name: pytest
         run: |
@@ -144,7 +144,7 @@ jobs:
 
       - name: autopep8 check
         run: |
-          python -m autopep8 --recursive --diff src tests > autopep8.patch
+          python -m autopep8 --recursive --diff mdformat_vba tests > autopep8.patch
           python -c "
             from pathlib import Path
             import sys
@@ -161,18 +161,18 @@ jobs:
           python -m isort \
             --profile black \
             --check-only \
-            src tests
+            mdformat_vba tests
 
       - name: black check
         run: |
           python -m black \
             --check \
-            src tests
+            mdformat_vba tests
 
       - name: ruff check
         run: |
           ruff check \
-            src tests
+            mdformat_vba tests
 
       - name: pytest
         run: |
